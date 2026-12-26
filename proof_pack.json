@@ -1,0 +1,13 @@
+{
+  "repo_name": "poc-22-python-log-analyzer",
+  "local_path": "/Users/erdemakdag/.gemini/antigravity/scratch/freelance-os/poc_studio/projects/22-python-log-analyzer",
+  "github_url": "https://github.com/SeSTa54/poc-22-python-log-analyzer",
+  "publish_status": "published_github",
+  "tests_passed": true,
+  "secret_scan_passed": true,
+  "demo_excerpt": "{\n  \"source\": \"app_sample.log\",\n  \"total_lines\": 10,\n  \"blank_lines\": 0,\n  \"parsed_lines\": 9,\n  \"matched_lines\": 9,\n  \"malformed_lines\": 1,\n  \"encoding_replacement_lines\": 0,\n  \"level_counts\": {\n    \"INFO\": 3,\n    \"WARNING\": 1,\n    \"ERROR\": 4,\n    \"CRITICAL\": 1\n  },\n  \"top_errors\": [\n    {\n      \"message\": \"Database connection timeout on primary\",\n      \"count\": 3\n    },\n    {\n      \"message\": \"Upstream payment gateway returned 502\",\n      \"count\": 1\n    },\n    {\n      \"message\": \"Disk usage exceeded 95% on /data\",\n      \"count\": 1\n    }\n  ],\n  \"activity_by_date\": {\n    \"2026-12-24\": 6,\n    \"2",
+  "loom_script_path": "/Users/erdemakdag/.gemini/antigravity/scratch/freelance-os/poc_studio/projects/22-python-log-analyzer/LOOM_SCRIPT.md",
+  "preview_html_path": "/Users/erdemakdag/.gemini/antigravity/scratch/freelance-os/poc_studio/projects/22-python-log-analyzer/DEMO_PREVIEW.html",
+  "proposal_proof_snippet": "I built a small runnable POC repo for this brief (https://github.com/SeSTa54/poc-22-python-log-analyzer) demonstrating the core slice with passing unit tests and sample output — happy to walk through the 45-second demo and adapt Milestone 1 to your real API/data.",
+  "generated_at": "2026-12-26T20:56:13+00:00"
+}
