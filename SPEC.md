@@ -1,20 +1,6 @@
-# POC Technical Spec — Python Log Analyzer
+# SPEC — Python Log Analyzer POC
 
-- **Opportunity:** `#22`
-- **Template:** `python_ai_agent`
-- **Date:** `2026-12-26`
-
-## Goal (Vertical Slice — 25–35%)
-Demonstrate the hardest technical risk cleanly using mock/synthetic data:
-1. Strict input/output schema validation (reject malformed tool payloads).
-2. Deterministic budget-cap guard (prevent runaway LLM API spend).
-3. Structured JSON response trace ready for downstream automation/UI.
-
-## Out of Scope (Reserved for Paid Fixed-Price Contract)
-- Real client API keys, live database/vector store ingestion, or PII data.
-- Production authentication, multi-tenant rate limiting, cloud hosting, or ongoing monitoring.
-
-## Acceptance Criteria for This POC
-- [x] `python3 -m unittest discover -s tests -v` passes 100%.
-- [x] `python3 demo.py` emits valid structured JSON.
-- [x] Zero secrets committed; `.env.example` contains placeholders only.
+- **Target Job:** PeoplePerHour `#4535692` (`Python Log Analyzer`, `$100 USD`, 1 milestone)
+- **Slice Scope:** Standalone Python stdlib streaming CLI parsing `.log`/`.txt`, handling bad UTF-8 and malformed lines, level/keyword filtering, frequent error ranking, date/hour histograms, and JSON/CSV export.
+- **Out of Scope for POC:** Real-time log ingestion agents, web dashboards, custom client log schemas, and gzipped multi-file rotation.
+- **Verification:** `python3 -m unittest discover -s tests -v && python3 demo.py`

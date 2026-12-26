@@ -1,155 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>POC Preview — Python Log Analyzer</title>
+  <meta charset="utf-8">
+  <title>Python Log Analyzer — Streaming CLI POC</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 32px 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #1e3a8a 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0 0 10px 0;
-      font-size: 26px;
-      line-height: 1.25;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-    .brief {
-      background: rgba(15, 23, 42, 0.55);
-      border-left: 3px solid var(--accent);
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      line-height: 1.55;
-      margin-bottom: 22px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .box {
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .box h3 {
-      margin: 0 0 8px 0;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-    }
-    .box ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text);
-    }
-    .cmd {
-      background: #020617;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 13px;
-      color: #a5f3fc;
-      overflow-x: auto;
-    }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-    .ok {
-      color: var(--ok);
-      font-weight: 600;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 32px; }
+    .card { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 28px; }
+    h1 { margin: 0 0 8px; color: #38bdf8; font-size: 24px; }
+    p.sub { margin: 0 0 20px; color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+    .stat { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; text-align: center; }
+    .stat .val { font-size: 22px; font-weight: 700; color: #22d3ee; }
+    .stat .lbl { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    pre { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="badge">RUNNABLE PROOF OF CONCEPT • python_ai_agent</div>
-      <h1>Python Log Analyzer</h1>
-      <div class="meta">Slug: <code>python-log-analyzer</code> &nbsp;|&nbsp; Built: 2026-12-26 &nbsp;|&nbsp; Scope Cap: 25–35% Vertical Slice</div>
-      <div class="brief">Develop a standalone Python 3.11+ command-line application that analyzes .log and .txt files and produces clear, useful reports. Process large files efficiently, handle encoding errors and malformed lines, count INFO, WARNING, ERROR and CRITICAL messages, identify frequent errors, and summarize activity by date and time. Include filters for log level and keywords, summary statistics, and CSV and JSON exports. Use standard libraries where practical, modular code, and robust error handling. Delive</div>
-      <div class="grid">
-        <div class="box">
-          <h3>Proven In This POC</h3>
-          <ul>
-            <li>Core architecture &amp; deterministic validation</li>
-            <li>Synthetic / mock sample data (zero client risk)</li>
-            <li>Automated unit tests &amp; secret scan clean</li>
-            <li>Clear README + 45-second walkthrough script</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Paid Production Build</h3>
-          <ul>
-            <li>Milestone 1: Real API / data source integration</li>
-            <li>Milestone 2: Error alerts, auth &amp; Docker deploy</li>
-            <li>Full edge-case hardening &amp; acceptance tests</li>
-            <li>Complete repo ownership + handoff video</li>
-          </ul>
-        </div>
-      </div>
-      <div class="cmd">$ python3 -m unittest discover -s tests -v &amp;&amp; python3 demo.py</div>
-      <div class="footer">
-        <span>Prepared by Erdem Akdağ — Fixed-Price AI, Automation &amp; Full-Stack</span>
-        <span class="ok">● Vertical-Slice Demo Ready</span>
-      </div>
+  <div class="card">
+    <h1>Python Log Analyzer — Streaming CLI POC</h1>
+    <p class="sub">Zero-dependency Python 3.9+ / 3.11+ standard-library vertical slice with 7 unit tests, bad UTF-8 resilience, level/keyword filters, and JSON/CSV export.</p>
+    <div class="grid">
+      <div class="stat"><div class="val">10</div><div class="lbl">Sample Lines</div></div>
+      <div class="stat"><div class="val">9</div><div class="lbl">Parsed Entries</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Malformed Caught</div></div>
+      <div class="stat"><div class="val">7/7</div><div class="lbl">Unit Tests Pass</div></div>
     </div>
+    <pre>$ python3 demo.py --input sample_logs/app_sample.log
+{
+  "source": "app_sample.log",
+  "level_counts": { "INFO": 3, "WARNING": 1, "ERROR": 4, "CRITICAL": 1 },
+  "malformed_lines": 1,
+  "top_errors": [{ "message": "Database connection timeout on primary", "count": 3 }],
+  "activity_by_date": { "2026-12-24": 6, "2026-12-25": 3 }
+}</pre>
   </div>
 </body>
 </html>

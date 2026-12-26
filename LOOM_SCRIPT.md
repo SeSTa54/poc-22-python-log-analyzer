@@ -1,20 +1,6 @@
-# 45-Second Demo Video Script — Python Log Analyzer
+# 45-Second Loom Walkthrough Script — Python Log Analyzer POC
 
-> **Template:** `python_ai_agent` | **POC Slug:** `python-log-analyzer`  
-> **Command to record:** `python3 -m unittest discover -s tests -v && python3 demo.py`
-
----
-
-## 0–8s — Hook (Client Problem)
-"Hi — instead of sending a generic pitch for **Python Log Analyzer**, I built a small runnable slice showing the trickiest piece working cleanly with synthetic data."
-
-## 8–22s — Live Demo (Screen Share)
-1. Open `DEMO_PREVIEW.html` briefly so a non-technical buyer sees the architecture & scope card.
-2. Run `python3 -m unittest discover -s tests -v && python3 demo.py` in the terminal and highlight the structured output + passing `unittest` check.
-"Here it processes sample input, enforces validation/guardrails, and exports clean output with zero manual glue."
-
-## 22–35s — Architecture & Paid Milestones
-"This POC intentionally covers ~25–35% of the pipeline (core logic + tests). In the paid fixed-price build, Milestone 1 wires your real APIs/data and Milestone 2 adds deployment, error alerts, docs, and handoff."
-
-## 35–45s — Call to Action
-"The repo link and sample outputs are in my proposal. Happy to walk through how we adapt this to your exact inputs — quick 10-minute chat or reply here works."
+1. **(0:00–0:10) Hook:** "I read your brief for a standalone Python 3.11+ CLI log analyzer, so I built a quick stdlib-only streaming POC to show the exact structure before we start."
+2. **(0:10–0:25) Demo Run:** Run `python3 demo.py` on `sample_logs/app_sample.log` — point out constant-memory streaming, `malformed_lines: 1`, `INFO/WARNING/ERROR/CRITICAL` counts, top recurring error ranking, and date/hour histograms.
+3. **(0:25–0:35) Tests & Filters:** Run `python3 -m unittest discover -s tests -v` (7/7 passing) highlighting bad UTF-8 byte resilience, level/keyword filters, and JSON/CSV export.
+4. **(0:35–0:45) Close:** "Share 3–5 sample lines from your real log format and typical file size — I'll tailor the parser, tests, and README within 2 days for the $100 milestone."

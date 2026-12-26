@@ -1,101 +1,75 @@
-"""Runnable vertical-slice AI Agent / MCP tool-router POC (Python 3.9+ stdlib)."""
+#!/usr/bin/env python3
+"""Runnable CLI demo for the Python Log Analyzer vertical-slice POC."""
 
 from __future__ import annotations
 
+import argparse
 import json
-from dataclasses import dataclass, field
-from typing import Any, Dict, List
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.log_analyzer import analyze_file, export_csv, export_json  # noqa: E402
 
 
-@dataclass
-class BudgetGuard:
-    """Hard call cap preventing runaway LLM/tool API costs."""
-
-    max_calls: int = 5
-    used_calls: int = 0
-
-    def consume(self) -> None:
-        if self.used_calls >= self.max_calls:
-            raise RuntimeError("Daily budget cap reached (%d calls)." % self.max_calls)
-        self.used_calls += 1
-
-
-@dataclass
-class AgentResult:
-    ok: bool
-    tool_used: str
-    output: Dict[str, Any]
-    budget_used: int
-    errors: List[str] = field(default_factory=list)
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "ok": self.ok,
-            "tool_used": self.tool_used,
-            "output": self.output,
-            "budget_used": self.budget_used,
-            "errors": self.errors,
-        }
-
-
-def validate_request(payload: Dict[str, Any]) -> List[str]:
-    """Validate inbound agent request schema strictly before invoking any tool."""
-    errors: List[str] = []
-    if not isinstance(payload, dict):
-        return ["Payload must be a JSON object."]
-    task = str(payload.get("task") or "").strip()
-    if not task:
-        errors.append("Missing required non-empty field: 'task'.")
-    action = str(payload.get("action") or "").strip()
-    if action not in ("summarize", "extract_fields", "route_ticket"):
-        errors.append("Unsupported 'action'. Allowed: summarize, extract_fields, route_ticket.")
-    return errors
-
-
-def run_agent_slice(payload: Dict[str, Any], guard: BudgetGuard) -> AgentResult:
-    """Execute one deterministic synthetic tool call with schema + budget guards."""
-    errors = validate_request(payload)
-    if errors:
-        return AgentResult(
-            ok=False,
-            tool_used="schema_validator",
-            output={},
-            budget_used=guard.used_calls,
-            errors=errors,
-        )
-
-    guard.consume()
-    action = payload["action"]
-    task = payload["task"].strip()
-
-    if action == "extract_fields":
-        out = {
-            "summary": task[:120],
-            "entities": [w.strip(".,!?") for w in task.split() if len(w) > 5][:5],
-            "confidence": 0.92,
-        }
-    elif action == "route_ticket":
-        priority = "high" if any(k in task.lower() for k in ("urgent", "outage", "broken")) else "normal"
-        out = {"queue": "engineering", "priority": priority, "reason": task[:100]}
-    else:
-        out = {"summary": task[:140], "mode": "synthetic_demo"}
-
-    return AgentResult(
-        ok=True,
-        tool_used=action,
-        output=out,
-        budget_used=guard.used_calls,
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Streaming Python CLI Log Analyzer (stdlib-only POC)."
     )
+    parser.add_argument(
+        "--input",
+        default=str(ROOT / "sample_logs" / "app_sample.log"),
+        help="Path to a .log or .txt file (defaults to synthetic sample log).",
+    )
+    parser.add_argument(
+        "--level",
+        action="append",
+        dest="levels",
+        default=None,
+        help="Filter by log level (repeatable: INFO, WARNING, ERROR, CRITICAL).",
+    )
+    parser.add_argument(
+        "--keyword",
+        default=None,
+        help="Case-insensitive keyword filter applied to log messages.",
+    )
+    parser.add_argument(
+        "--top-errors",
+        type=int,
+        default=5,
+        help="Maximum number of frequent ERROR/CRITICAL messages to list.",
+    )
+    parser.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional path to export the structured JSON report.",
+    )
+    parser.add_argument(
+        "--csv-out",
+        default=None,
+        help="Optional path to export the CSV summary report.",
+    )
+    return parser
 
 
-def main() -> int:
-    guard = BudgetGuard(max_calls=5)
-    samples = [
-        {"action": "extract_fields", "task": "Automate incoming customer onboarding webhook payloads reliably."},
-        {"action": "route_ticket", "task": "Urgent API outage affecting checkout confirmation callbacks."},
-    ]
-    results = [run_agent_slice(item, guard).to_dict() for item in samples]
-    print(json.dumps({"poc": "python-log-analyzer", "results": results}, indent=2))
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    report = analyze_file(
+        Path(args.input),
+        levels=args.levels,
+        keyword=args.keyword,
+        top_n_errors=args.top_errors,
+    )
+    if args.json_out:
+        export_json(report, Path(args.json_out))
+    if args.csv_out:
+        export_csv(report, Path(args.csv_out))
+    print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
     return 0
 
 

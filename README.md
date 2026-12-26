@@ -1,30 +1,36 @@
-# Python Log Analyzer — Runnable AI Agent / MCP POC
+# Python Log Analyzer — Streaming CLI POC
 
-> **Opportunity ID:** `#22` | **Slug:** `python-log-analyzer` | **Created:** `2026-12-26`  
-> **Scope:** 25–35% vertical-slice proof of concept using synthetic sample inputs (zero client secrets).
+A standalone **Python 3.9+ / 3.11+ standard-library-only** vertical-slice POC built to demonstrate the core architecture for a fixed-price log analysis CLI project.
 
-## Overview
-Develop a standalone Python 3.11+ command-line application that analyzes .log and .txt files and produces clear, useful reports. Process large files efficiently, handle encoding errors and malformed lines, count INFO, WARNING, ERROR and CRITICAL messages, identify frequent errors, and summarize activity by date and time. Include filters for log level and keywords, summary statistics, and CSV and JSON exports. Use standard libraries where practical, modular code, and robust error handling. Delive
+## What This POC Proves (~30% Vertical Slice)
+- **Constant-memory streaming:** Reads `.log` / `.txt` files line-by-line rather than loading entire files into RAM.
+- **Encoding & malformed-line resilience:** Opens files with `encoding="utf-8", errors="replace"`, counts replacement lines and malformed entries instead of crashing.
+- **Structured level & activity counts:** Tracks `INFO`, `WARNING`, `ERROR`, and `CRITICAL` totals plus date and hour histograms.
+- **Frequent error ranking:** Aggregates the top recurring `ERROR` / `CRITICAL` messages.
+- **Filtering:** Supports repeatable `--level` filters and case-insensitive `--keyword` filtering.
+- **Clean exports:** Produces structured **JSON** and **CSV** reports using only Python's standard library (`json`, `csv`, `argparse`, `collections`, `re`).
 
-```mermaid
-flowchart LR
-    A["Input Request"] --> B["Schema Validator"]
-    B --> C["Budget-Capped Tool Router"]
-    C --> D["Structured JSON Output"]
-    C --> E["Fallback / Error Guard"]
-```
-
-## Quickstart (Zero External Dependencies)
+## Quick Run
 ```bash
 python3 -m unittest discover -s tests -v
 python3 demo.py
 ```
 
-## Buyer Assets
-- Visual scope & proof card: `DEMO_PREVIEW.html`
-- 45-second walkthrough script: `LOOM_SCRIPT.md`
-- Detailed boundary spec: `SPEC.md`
+Optional filtered run with exports:
+```bash
+python3 demo.py \
+  --input sample_logs/app_sample.log \
+  --level ERROR --level CRITICAL \
+  --keyword timeout \
+  --json-out /tmp/report.json \
+  --csv-out /tmp/report.csv
+```
 
-## Paid Production Roadmap
-- **Milestone 1:** Wire live LLM provider (OpenAI / Gemini / Claude / local) + real API/RAG data source.
-- **Milestone 2:** Add auth, rate limits, Docker Compose deploy, full acceptance tests, and handoff video.
+## Full Milestone Scope (Reserved for Client Delivery)
+- Client-specific log format patterns (custom regex / Apache / Nginx / JSONL logs)
+- Multi-file directory scanning and `.gz` rotated log support
+- Extra sample fixture suites and tailored CLI output flags
+
+## Security & Hygiene
+- Zero third-party dependencies, zero network calls, zero secrets.
+- Verified with synthetic sample logs only.

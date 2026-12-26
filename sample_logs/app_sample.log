@@ -1,0 +1,10 @@
+2026-12-24 09:00:01 INFO Service boot completed
+2026-12-24 09:05:12 WARNING Cache miss ratio exceeded threshold
+2026-12-24T09:12:44Z [ERROR] Database connection timeout on primary
+2026-12-24 09:15:00 ERROR Database connection timeout on primary
+2026-12-24 09:20:33 - INFO - Worker pool scaled to 4 threads
+not-a-valid-log-line missing timestamp and level
+2026-12-24 10:02:19 ERROR Upstream payment gateway returned 502
+2026-12-25 08:40:05 CRITICAL Disk usage exceeded 95% on /data
+2026-12-25 08:45:10 ERROR Database connection timeout on primary
+2026-12-25 09:00:00 INFO Daily healthcheck passed
